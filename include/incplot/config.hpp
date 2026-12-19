@@ -85,8 +85,8 @@ std::expected<std::vector<std::vector<std::byte>>, incerr_c> extract_fromArchive
     int                   ok_r;
 
     a = archive_read_new();
-    archive_read_support_filter_all(a);
-    archive_read_support_format_all(a);
+    archive_read_support_filter_xz(a);
+    archive_read_support_format_tar(a);
     // archive_read_open_memory(a, downloaded.data(), downloaded.size());
     ok_r = archive_read_open_memory(a, rawMemory.data(), rawMemory.size_bytes());
     if (ok_r != ARCHIVE_OK) {
